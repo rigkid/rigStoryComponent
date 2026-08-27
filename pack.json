@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "author": "Rigkid",
   "license": "MIT Rigkid Contributors",
-  "description": "Story PODs — rig.story.flow / paragraph / table / named styles. Data only.",
+  "description": "Story PODs - rig.story.flow / paragraph / table / named styles. Data only.",
   "dependencies": [
     {
       "name": "rigComponent",

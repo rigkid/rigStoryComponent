@@ -1,11 +1,11 @@
 #include "rigStoryComponent.h"
 
-#include "CStory.h"
-#include "StorySerializers.h"
-#include "core/RigKitEngine.h"
 #include "core/pack/PackRegistry.h"
+#include "core/RigKitEngine.h"
 #include "ecs/MEcs.h"
+#include "CStory.h"
 #include "rigProject.h"
+#include "StorySerializers.h"
 
 #include <memory>
 #include <spdlog/spdlog.h>

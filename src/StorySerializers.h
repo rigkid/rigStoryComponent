@@ -1,10 +1,8 @@
 #pragma once
 
+#include <entt/entt.hpp>
 #include <string>
 #include <unordered_map>
-
-#include <entt/entt.hpp>
-
 #include "ComponentSerializerRegistry.h"
 
 namespace rigkit {
@@ -16,7 +14,7 @@ void registerSerializers(project::ComponentSerializerRegistry& registry);
 /**
  * @brief Resolve Contract string entity ids stashed during deserialize.
  * @details Call after ContractImport (or any load that used human-readable ids).
- * @p idMap is Contract entity id → live handle.
+ * @p idMap is Contract entity id to live handle.
  */
 void resolveContractRefs(entt::registry& reg,
 						 const std::unordered_map<std::string, entt::entity>& idMap);

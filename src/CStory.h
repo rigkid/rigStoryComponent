@@ -1,17 +1,15 @@
 #pragma once
 
+#include <entt/entt.hpp>
 #include <string>
 #include <vector>
-
-#include <entt/entt.hpp>
-
 #include "ecs/PropertyReflection.h"
 
 namespace rigkit {
 namespace ecs {
 
 /**
- * @brief Named paragraph style — data only. Speaks `rig.story.paragraph_style`.
+ * @brief Named paragraph style - data only. Speaks `rig.story.paragraph_style`.
  * @details Identity only. Font / size / colour live on `rig.layout.paragraph_style`.
  * `name` is editor-only; the document names the entity with `rig.meta.named`.
  */
@@ -28,7 +26,7 @@ struct CStoryParagraphStyle {
 };
 
 /**
- * @brief Named character style — data only. Speaks `rig.story.character_style`.
+ * @brief Named character style - data only. Speaks `rig.story.character_style`.
  */
 struct CStoryCharacterStyle {
 	std::string name;
@@ -48,7 +46,7 @@ struct StoryRun {
 };
 
 /**
- * @brief Paragraph — data only. Speaks `rig.story.paragraph`.
+ * @brief Paragraph - data only. Speaks `rig.story.paragraph`.
  */
 struct CStoryParagraph {
 	entt::entity style{entt::null};
@@ -73,7 +71,7 @@ struct StoryCell {
 };
 
 /**
- * @brief Semantic table — data only. Speaks `rig.story.table`.
+ * @brief Semantic table - data only. Speaks `rig.story.table`.
  */
 struct CStoryTable {
 	int columnCount = 1;
@@ -89,7 +87,7 @@ struct CStoryTable {
 };
 
 /**
- * @brief Editorial flow — data only. Speaks `rig.story.flow`.
+ * @brief Editorial flow - data only. Speaks `rig.story.flow`.
  */
 struct CStoryFlow {
 	std::string name;
