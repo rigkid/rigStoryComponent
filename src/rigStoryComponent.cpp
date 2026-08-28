@@ -31,6 +31,7 @@ void rigStoryComponent::setup() {
 	ecs->registerComponent<ecs::CStoryParagraphStyle>("StoryParagraphStyle", true);
 	ecs->registerComponent<ecs::CStoryCharacterStyle>("StoryCharacterStyle", true);
 	ecs->registerComponent<ecs::CStoryParagraph>("StoryParagraph", true);
+	ecs->registerComponent<ecs::CStoryImage>("StoryImage", true);
 	ecs->registerComponent<ecs::CStoryTable>("StoryTable", true);
 	ecs->registerComponent<ecs::CStoryFlow>("StoryFlow", true);
 

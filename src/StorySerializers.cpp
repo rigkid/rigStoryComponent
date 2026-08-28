@@ -116,6 +116,8 @@ bool serializeParagraph(entt::registry& reg, entt::entity e, ordered_json& j) {
 		j["breakType"] = "column";
 	} else if (p.breakType == 2) {
 		j["breakType"] = "page";
+	} else if (p.breakType == 3) {
+		j["breakType"] = "section";
 	}
 	auto runs = ordered_json::array();
 	for (const auto& r : p.runs) {
@@ -138,6 +140,8 @@ bool deserializeParagraph(entt::registry& reg, entt::entity e, const ordered_jso
 		p.breakType = 1;
 	} else if (br == "page") {
 		p.breakType = 2;
+	} else if (br == "section") {
+		p.breakType = 3;
 	}
 	if (j.contains("runs") && j["runs"].is_array()) {
 		size_t i = 0;
@@ -152,6 +156,34 @@ bool deserializeParagraph(entt::registry& reg, entt::entity e, const ordered_jso
 		}
 	}
 	reg.emplace_or_replace<ecs::CStoryParagraph>(e, std::move(p));
+	return true;
+}
+
+bool serializeImage(entt::registry& reg, entt::entity e, ordered_json& j) {
+	if (!reg.all_of<ecs::CStoryImage>(e)) {
+		return false;
+	}
+	const auto& img = reg.get<ecs::CStoryImage>(e);
+	j["path"] = img.path;
+	if (!img.altText.empty()) {
+		j["alt"] = img.altText;
+	}
+	if (img.width > 0.f) {
+		j["width"] = img.width;
+	}
+	if (img.height > 0.f) {
+		j["height"] = img.height;
+	}
+	return true;
+}
+
+bool deserializeImage(entt::registry& reg, entt::entity e, const ordered_json& j) {
+	ecs::CStoryImage img;
+	img.path = j.value("path", std::string());
+	img.altText = j.value("alt", std::string());
+	img.width = j.value("width", 0.f);
+	img.height = j.value("height", 0.f);
+	reg.emplace_or_replace<ecs::CStoryImage>(e, std::move(img));
 	return true;
 }
 
@@ -297,6 +329,8 @@ void registerSerializers(project::ComponentSerializerRegistry& registry) {
 											 deserializeCharacterStyle);
 	addSerializer<ecs::CStoryParagraph>(registry, "StoryParagraph", "rig.story.paragraph",
 										serializeParagraph, deserializeParagraph);
+	addSerializer<ecs::CStoryImage>(registry, "StoryImage", "rig.story.image", serializeImage,
+									deserializeImage);
 	addSerializer<ecs::CStoryTable>(registry, "StoryTable", "rig.story.table", serializeTable,
 									deserializeTable);
 	addSerializer<ecs::CStoryFlow>(registry, "StoryFlow", "rig.story.flow", serializeFlow,

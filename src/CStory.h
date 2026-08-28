@@ -38,6 +38,25 @@ struct CStoryCharacterStyle {
 };
 
 /**
+ * @brief Placed figure - data only. Speaks `rig.story.image`.
+ * @details `path` is packet-relative or absolute. `width` / `height` are page
+ * units; 0 means compose fits the column and keeps aspect.
+ */
+struct CStoryImage {
+	std::string path;
+	std::string altText;
+	float width = 0.f;
+	float height = 0.f;
+
+	std::vector<sProp> GetProperties() {
+		return {{0, "Path", EPT_STRING, &path},
+				{1, "Alt", EPT_STRING, &altText},
+				{2, "Width", EPT_FLOAT, &width},
+				{3, "Height", EPT_FLOAT, &height}};
+	}
+};
+
+/**
  * @brief One character run inside a paragraph.
  */
 struct StoryRun {
@@ -50,12 +69,12 @@ struct StoryRun {
  */
 struct CStoryParagraph {
 	entt::entity style{entt::null};
-	int breakType = 0; ///< 0 = none, 1 = column, 2 = page
+	int breakType = 0; ///< 0 = none, 1 = column, 2 = page, 3 = section (new page only if it won't fit)
 	std::vector<StoryRun> runs;
 
 	std::vector<sProp> GetProperties() {
-		static const char* const kBreak[] = {"None", "Column", "Page"};
-		return {{0, "Break", EPT_ENUM, &breakType, kBreak, 3}};
+		static const char* const kBreak[] = {"None", "Column", "Page", "Section"};
+		return {{0, "Break", EPT_ENUM, &breakType, kBreak, 4}};
 	}
 };
 
