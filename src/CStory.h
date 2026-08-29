@@ -96,6 +96,8 @@ struct CStoryTable {
 	int columnCount = 1;
 	int headerRowCount = 0;
 	int footerRowCount = 0;
+	std::vector<float> columnWidths; ///< fractional; empty = equal columns
+	entt::entity style{entt::null};
 	std::vector<StoryCell> cells;
 
 	std::vector<sProp> GetProperties() {

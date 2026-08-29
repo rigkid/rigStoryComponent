@@ -199,6 +199,16 @@ bool serializeTable(entt::registry& reg, entt::entity e, ordered_json& j) {
 	if (t.footerRowCount > 0) {
 		j["footerRowCount"] = t.footerRowCount;
 	}
+	if (t.style != entt::null) {
+		j["style"] = entityIdString(t.style);
+	}
+	if (!t.columnWidths.empty()) {
+		auto widths = ordered_json::array();
+		for (float w : t.columnWidths) {
+			widths.push_back(w);
+		}
+		j["columnWidths"] = std::move(widths);
+	}
 	auto cells = ordered_json::array();
 	for (const auto& c : t.cells) {
 		ordered_json row;
@@ -228,6 +238,16 @@ bool deserializeTable(entt::registry& reg, entt::entity e, const ordered_json& j
 	t.columnCount = j.value("columnCount", t.columnCount);
 	t.headerRowCount = j.value("headerRowCount", t.headerRowCount);
 	t.footerRowCount = j.value("footerRowCount", t.footerRowCount);
+	if (j.contains("style") && j["style"].is_string()) {
+		t.style = parseEntityRef(e, "tableStyle", j["style"].get<std::string>());
+	}
+	if (j.contains("columnWidths") && j["columnWidths"].is_array()) {
+		for (const auto& w : j["columnWidths"]) {
+			if (w.is_number()) {
+				t.columnWidths.push_back(w.get<float>());
+			}
+		}
+	}
 	if (j.contains("cells") && j["cells"].is_array()) {
 		size_t ci = 0;
 		for (const auto& row : j["cells"]) {
@@ -304,7 +324,9 @@ void remapViaEntityIdMap(entt::registry& reg, const EntityIdMap& idMap) {
 		}
 	}
 	for (auto entity : reg.view<ecs::CStoryTable>()) {
-		for (auto& c : reg.get<ecs::CStoryTable>(entity).cells) {
+		auto& table = reg.get<ecs::CStoryTable>(entity);
+		mapOne(table.style);
+		for (auto& c : table.cells) {
 			for (auto& b : c.blocks) {
 				mapOne(b);
 			}
@@ -365,6 +387,8 @@ void resolveContractRefs(entt::registry& reg,
 			} else {
 				blocks.push_back(target);
 			}
+		} else if (ref.field == "tableStyle" && reg.all_of<ecs::CStoryTable>(ref.owner)) {
+			reg.get<ecs::CStoryTable>(ref.owner).style = target;
 		} else if (ref.field == "cellBlock" && reg.all_of<ecs::CStoryTable>(ref.owner)) {
 			auto& cells = reg.get<ecs::CStoryTable>(ref.owner).cells;
 			if (ref.index < cells.size() && ref.subIndex < cells[ref.index].blocks.size()) {
