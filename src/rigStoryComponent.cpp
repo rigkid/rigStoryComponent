@@ -34,6 +34,7 @@ void rigStoryComponent::setup() {
 	ecs->registerComponent<ecs::CStoryImage>("StoryImage", true);
 	ecs->registerComponent<ecs::CStoryTable>("StoryTable", true);
 	ecs->registerComponent<ecs::CStoryFlow>("StoryFlow", true);
+	ecs->registerComponent<ecs::CStoryBook>("StoryBook", true);
 
 	if (auto* doc = getPack<rigProject>("rigProject")) {
 		story::registerSerializers(doc->serializer().registry());

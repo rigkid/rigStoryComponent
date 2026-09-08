@@ -71,6 +71,12 @@ bool serializeParagraphStyle(entt::registry& reg, entt::entity e, ordered_json& 
 	} else if (s.listKind == 2) {
 		j["listKind"] = "numbered";
 	}
+	if (s.keepWithNext) {
+		j["keepWithNext"] = true;
+	}
+	if (s.keepWithPrevious) {
+		j["keepWithPrevious"] = true;
+	}
 	return true;
 }
 
@@ -85,6 +91,8 @@ bool deserializeParagraphStyle(entt::registry& reg, entt::entity e, const ordere
 	} else if (list == "numbered") {
 		s.listKind = 2;
 	}
+	s.keepWithNext = j.value("keepWithNext", false);
+	s.keepWithPrevious = j.value("keepWithPrevious", false);
 	reg.emplace_or_replace<ecs::CStoryParagraphStyle>(e, std::move(s));
 	return true;
 }
@@ -302,6 +310,34 @@ bool deserializeFlow(entt::registry& reg, entt::entity e, const ordered_json& j)
 	return true;
 }
 
+bool serializeBook(entt::registry& reg, entt::entity e, ordered_json& j) {
+	if (!reg.all_of<ecs::CStoryBook>(e)) {
+		return false;
+	}
+	const auto& b = reg.get<ecs::CStoryBook>(e);
+	auto flows = ordered_json::array();
+	for (auto f : b.flows) {
+		flows.push_back(entityIdString(f));
+	}
+	j["flows"] = std::move(flows);
+	return true;
+}
+
+bool deserializeBook(entt::registry& reg, entt::entity e, const ordered_json& j) {
+	ecs::CStoryBook b;
+	if (j.contains("flows") && j["flows"].is_array()) {
+		size_t i = 0;
+		for (const auto& f : j["flows"]) {
+			if (f.is_string()) {
+				b.flows.push_back(parseEntityRef(e, "flow", f.get<std::string>(), i));
+			}
+			++i;
+		}
+	}
+	reg.emplace_or_replace<ecs::CStoryBook>(e, std::move(b));
+	return true;
+}
+
 void remapViaEntityIdMap(entt::registry& reg, const EntityIdMap& idMap) {
 	auto mapOne = [&](entt::entity& e) {
 		if (e == entt::null) {
@@ -337,6 +373,11 @@ void remapViaEntityIdMap(entt::registry& reg, const EntityIdMap& idMap) {
 			mapOne(b);
 		}
 	}
+	for (auto entity : reg.view<ecs::CStoryBook>()) {
+		for (auto& f : reg.get<ecs::CStoryBook>(entity).flows) {
+			mapOne(f);
+		}
+	}
 }
 
 } // namespace
@@ -357,6 +398,8 @@ void registerSerializers(project::ComponentSerializerRegistry& registry) {
 									deserializeTable);
 	addSerializer<ecs::CStoryFlow>(registry, "StoryFlow", "rig.story.flow", serializeFlow,
 								   deserializeFlow);
+	addSerializer<ecs::CStoryBook>(registry, "StoryBook", "rig.story.book", serializeBook,
+								   deserializeBook);
 }
 
 void resolveContractRefs(entt::registry& reg,
@@ -386,6 +429,13 @@ void resolveContractRefs(entt::registry& reg,
 				blocks[ref.index] = target;
 			} else {
 				blocks.push_back(target);
+			}
+		} else if (ref.field == "flow" && reg.all_of<ecs::CStoryBook>(ref.owner)) {
+			auto& flows = reg.get<ecs::CStoryBook>(ref.owner).flows;
+			if (ref.index < flows.size()) {
+				flows[ref.index] = target;
+			} else {
+				flows.push_back(target);
 			}
 		} else if (ref.field == "tableStyle" && reg.all_of<ecs::CStoryTable>(ref.owner)) {
 			reg.get<ecs::CStoryTable>(ref.owner).style = target;

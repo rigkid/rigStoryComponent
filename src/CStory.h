@@ -17,11 +17,15 @@ struct CStoryParagraphStyle {
 	std::string name;
 	entt::entity basedOn{entt::null};
 	int listKind = 0; ///< 0 = none, 1 = bullet, 2 = numbered
+	bool keepWithNext = false;	   ///< Headings: never last on a page — break before instead
+	bool keepWithPrevious = false; ///< Captions: never first on a page — travel with prior block
 
 	std::vector<sProp> GetProperties() {
 		static const char* const kList[] = {"None", "Bullet", "Numbered"};
 		return {{0, "Name", EPT_STRING, &name},
-				{1, "List", EPT_ENUM, &listKind, kList, 3}};
+				{1, "List", EPT_ENUM, &listKind, kList, 3},
+				{2, "Keep With Next", EPT_BOOL, &keepWithNext},
+				{3, "Keep With Previous", EPT_BOOL, &keepWithPrevious}};
 	}
 };
 
@@ -113,6 +117,21 @@ struct CStoryTable {
 struct CStoryFlow {
 	std::string name;
 	std::vector<entt::entity> blocks;
+
+	std::vector<sProp> GetProperties() {
+		return {{0, "Name", EPT_STRING, &name}};
+	}
+};
+
+/**
+ * @brief Ordered flows of a document (chapters of a book) - data only.
+ * Speaks `rig.story.book`.
+ * @details Each entry is a `CStoryFlow` entity. Compose places flows in book
+ * order; without a book the order falls back to each flow's start page index.
+ */
+struct CStoryBook {
+	std::string name;
+	std::vector<entt::entity> flows;
 
 	std::vector<sProp> GetProperties() {
 		return {{0, "Name", EPT_STRING, &name}};
