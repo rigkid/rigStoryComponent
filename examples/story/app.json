@@ -1,0 +1,29 @@
+{
+  "name": "story",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "rigStoryComponent example - seeded rig.story.* PODs",
+  "window": { "width": 800, "height": 520, "title": "rigStoryComponent - story" },
+  "dependencies": [
+    {
+      "name": "rigComponent",
+      "url": "https://github.com/rigkid/rigComponent.git",
+      "ref": "main"
+    },
+    {
+      "name": "rigProject",
+      "url": "https://github.com/rigkid/rigProject.git",
+      "ref": "main"
+    },
+    {
+      "name": "rigImGui",
+      "url": "https://github.com/rigkid/rigImGui.git",
+      "ref": "main"
+    },
+    {
+      "name": "rigStoryComponent",
+      "url": "https://github.com/rigkid/rigStoryComponent.git",
+      "ref": "main"
+    }
+  ]
+}
