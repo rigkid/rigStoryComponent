@@ -217,6 +217,13 @@ bool serializeTable(entt::registry& reg, entt::entity e, ordered_json& j) {
 		}
 		j["columnWidths"] = std::move(widths);
 	}
+	if (!t.rowHeights.empty()) {
+		auto heights = ordered_json::array();
+		for (float h : t.rowHeights) {
+			heights.push_back(h);
+		}
+		j["rowHeights"] = std::move(heights);
+	}
 	auto cells = ordered_json::array();
 	for (const auto& c : t.cells) {
 		ordered_json row;
@@ -253,6 +260,13 @@ bool deserializeTable(entt::registry& reg, entt::entity e, const ordered_json& j
 		for (const auto& w : j["columnWidths"]) {
 			if (w.is_number()) {
 				t.columnWidths.push_back(w.get<float>());
+			}
+		}
+	}
+	if (j.contains("rowHeights") && j["rowHeights"].is_array()) {
+		for (const auto& h : j["rowHeights"]) {
+			if (h.is_number()) {
+				t.rowHeights.push_back(h.get<float>());
 			}
 		}
 	}

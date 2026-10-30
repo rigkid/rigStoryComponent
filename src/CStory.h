@@ -101,6 +101,7 @@ struct CStoryTable {
 	int headerRowCount = 0;
 	int footerRowCount = 0;
 	std::vector<float> columnWidths; ///< fractional; empty = equal columns
+	std::vector<float> rowHeights;	 ///< authored row heights (pt); empty = auto from leading
 	entt::entity style{entt::null};
 	std::vector<StoryCell> cells;
 
