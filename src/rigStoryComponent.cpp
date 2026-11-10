@@ -4,8 +4,6 @@
 #include "core/RigKitEngine.h"
 #include "ecs/MEcs.h"
 #include "CStory.h"
-#include "rigProject.h"
-#include "StorySerializers.h"
 
 #include <memory>
 #include <spdlog/spdlog.h>
@@ -36,10 +34,8 @@ void rigStoryComponent::setup() {
 	ecs->registerComponent<ecs::CStoryFlow>("StoryFlow", true);
 	ecs->registerComponent<ecs::CStoryBook>("StoryBook", true);
 
-	if (auto* doc = getPack<rigProject>("rigProject")) {
-		story::registerSerializers(doc->serializer().registry());
-	}
-	spdlog::info("[rigStoryComponent] registered story PODs + codecs");
+	// .rig codecs for these PODs are filed by rigLayout (the code pack).
+	spdlog::info("[rigStoryComponent] registered story PODs");
 }
 
 } // namespace rigkit
