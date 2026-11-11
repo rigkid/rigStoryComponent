@@ -1,6 +1,7 @@
 #include "app.h"
 
 #include "core/RigKitEngine.h"
+#include "ecs/MEcs.h"
 #include "core/pack/MPack.h"
 #include "packs/rigComponent/src/rigComponent.h"
 #include "packs/rigImGui/src/ImGuiPanel.h"
@@ -171,8 +172,8 @@ void StoryApp::setup() {
 	story.blocks = {lead, para, table};
 	ecs->addComponent(flow, story);
 
-	if (auto* ui = m_engine->getUiManager()) {
-		if (auto* wm = ui->getWindowManager()) {
+	if (auto* mui = dynamic_cast<rigkit::Mui*>(m_engine->getUiManager())) {
+		if (auto* wm = mui->getWindowManager()) {
 			wm->createWindow<StoryWindow>();
 			wm->showWindow("Story");
 		}
