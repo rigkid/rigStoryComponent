@@ -73,12 +73,12 @@ struct StoryRun {
  */
 struct CStoryParagraph {
 	entt::entity style{entt::null};
-	int breakType = 0; ///< 0 = none, 1 = column, 2 = page, 3 = section (new page only if it won't fit)
+	int breakType = 0; ///< 0 = none, 1 = column, 2 = page, 3 = odd, 4 = even
 	std::vector<StoryRun> runs;
 
 	std::vector<sProp> GetProperties() {
-		static const char* const kBreak[] = {"None", "Column", "Page", "Section"};
-		return {{0, "Break", EPT_ENUM, &breakType, kBreak, 4}};
+		static const char* const kBreak[] = {"None", "Column", "Page", "Odd", "Even"};
+		return {{0, "Break", EPT_ENUM, &breakType, kBreak, 5}};
 	}
 };
 
