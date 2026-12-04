@@ -1,7 +1,7 @@
 #include "rigStoryComponent.h"
 
-#include "core/pack/PackRegistry.h"
 #include "core/RigKitEngine.h"
+#include "core/pack/PackRegistry.h"
 #include "ecs/MEcs.h"
 #include "CStory.h"
 

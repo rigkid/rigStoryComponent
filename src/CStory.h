@@ -16,7 +16,7 @@ namespace ecs {
 struct CStoryParagraphStyle {
 	std::string name;
 	entt::entity basedOn{entt::null};
-	int listKind = 0; ///< 0 = none, 1 = bullet, 2 = numbered
+	int listKind = 0;			   ///< 0 = none, 1 = bullet, 2 = numbered
 	bool keepWithNext = false;	   ///< Headings: never last on a page — break before instead
 	bool keepWithPrevious = false; ///< Captions: never first on a page — travel with prior block
 
@@ -36,9 +36,7 @@ struct CStoryCharacterStyle {
 	std::string name;
 	entt::entity basedOn{entt::null};
 
-	std::vector<sProp> GetProperties() {
-		return {{0, "Name", EPT_STRING, &name}};
-	}
+	std::vector<sProp> GetProperties() { return {{0, "Name", EPT_STRING, &name}}; }
 };
 
 /**
@@ -119,9 +117,7 @@ struct CStoryFlow {
 	std::string name;
 	std::vector<entt::entity> blocks;
 
-	std::vector<sProp> GetProperties() {
-		return {{0, "Name", EPT_STRING, &name}};
-	}
+	std::vector<sProp> GetProperties() { return {{0, "Name", EPT_STRING, &name}}; }
 };
 
 /**
@@ -134,9 +130,7 @@ struct CStoryBook {
 	std::string name;
 	std::vector<entt::entity> flows;
 
-	std::vector<sProp> GetProperties() {
-		return {{0, "Name", EPT_STRING, &name}};
-	}
+	std::vector<sProp> GetProperties() { return {{0, "Name", EPT_STRING, &name}}; }
 };
 
 } // namespace ecs

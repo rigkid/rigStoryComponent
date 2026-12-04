@@ -1,8 +1,9 @@
 #include "app.h"
 
+#include "rendering/U_gladGlfw.h"
 #include "core/RigKitEngine.h"
-#include "ecs/MEcs.h"
 #include "core/pack/MPack.h"
+#include "ecs/MEcs.h"
 #include "packs/rigComponent/src/rigComponent.h"
 #include "packs/rigImGui/src/ImGuiPanel.h"
 #include "packs/rigImGui/src/MWindow.h"
@@ -11,7 +12,6 @@
 #include "packs/rigProject/src/rigProject.h"
 #include "packs/rigStoryComponent/src/CStory.h"
 #include "packs/rigStoryComponent/src/rigStoryComponent.h"
-#include "rendering/U_gladGlfw.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -25,7 +25,8 @@ class StoryWindow : public rigkit::ImGuiPanel {
   public:
 	StoryWindow()
 		: ImGuiPanel("Story", ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoDocking |
-							   ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoScrollbar) {}
+								  ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoScrollbar) {
+	}
 
 	void render() override {
 		if (!isVisible()) {
@@ -55,7 +56,8 @@ class StoryWindow : public rigkit::ImGuiPanel {
 		const auto heading = ecs->findEntity("heading");
 		const auto body = ecs->findEntity("body");
 		const auto em = ecs->findEntity("emphasis");
-		if (heading != entt::null && ecs->hasComponent<rigkit::ecs::CStoryParagraphStyle>(heading)) {
+		if (heading != entt::null &&
+			ecs->hasComponent<rigkit::ecs::CStoryParagraphStyle>(heading)) {
 			const auto& st = ecs->getComponent<rigkit::ecs::CStoryParagraphStyle>(heading);
 			ImGui::SeparatorText("CStoryParagraphStyle");
 			ImGui::Text("heading  list=%d  keepWithNext=%s", st.listKind,
