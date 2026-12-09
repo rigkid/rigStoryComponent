@@ -6,9 +6,6 @@ add_library(${PACK_NAME} STATIC
 	src/rigStoryComponent.h
 )
 target_link_libraries(${PACK_NAME} PUBLIC rigkit)
-if(TARGET rigComponent)
-	target_link_libraries(${PACK_NAME} PUBLIC rigComponent)
-endif()
 target_include_directories(${PACK_NAME} PUBLIC
 	$<BUILD_INTERFACE:${CMAKE_CURRENT_LIST_DIR}/src>
 )

@@ -6,13 +6,7 @@
   "author": "Rigkid",
   "license": "MIT Rigkid Contributors",
   "description": "Story PODs - rig.story.flow / paragraph / table / named styles. Data only.",
-  "dependencies": [
-    {
-      "name": "rigComponent",
-      "url": "https://github.com/rigkid/rigComponent.git",
-      "ref": "main"
-    }
-  ],
+  "dependencies": [],
   "include_paths": [
     "src"
   ]
